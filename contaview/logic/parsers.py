@@ -1381,15 +1381,20 @@ def _organizar_aba_previa(
         cabecalhos = [f"Coluna {i + 1}" for i in range(largura)]
 
     # Títulos duplicados precisam de identificadores distintos no mapeamento.
-    contagem: dict[str, int] = {}
+    usados: set[str] = set()
     for indice, titulo in enumerate(cabecalhos):
-        contagem[titulo] = contagem.get(titulo, 0) + 1
-        if contagem[titulo] > 1:
-            cabecalhos[indice] = f"{titulo} ({contagem[titulo]})"
+        candidato = titulo
+        sufixo = 2
+        while candidato in usados:
+            candidato = f"{titulo} ({sufixo})"
+            sufixo += 1
+        usados.add(candidato)
+        cabecalhos[indice] = candidato
 
     registros = [
         {
             "numero_linha": numero,
+            "celulas_originais": [_texto_celula(v) for v in linhas[numero - 1]],
             "valores": {
                 cabecalhos[indice]: valores[indice] if indice < len(valores) else ""
                 for indice in range(largura)
@@ -1406,6 +1411,9 @@ def _organizar_aba_previa(
         "cabecalhos": cabecalhos,
         "linhas": registros,
         "total_linhas": len(registros),
+        "celula_delimitada": any(len([v for v in linha if _texto_celula(v)]) == 1 and
+                                  ";" in next((_texto_celula(v) for v in linha if _texto_celula(v)), "")
+                                  for linha in linhas[:30]),
     }
 
 

@@ -1,5 +1,7 @@
 # ContaView — Design System (Reflex)
 
+> **Referência visual histórica:** este documento descreve a interface Reflex anterior. A arquitetura atual é Streamlit v2, conforme `AGENTS.md` e `README.md`; referências a componentes, estados e processos Reflex abaixo não são instruções para novas funcionalidades do v2.
+
 Documento de referência visual e estrutural para construção da interface em Reflex.
 Cole este arquivo no contexto do OpenCode antes de construir qualquer tela ou componente.
 

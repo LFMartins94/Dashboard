@@ -1,5 +1,7 @@
 # Plano de atualização do ContaView
 
+> **Registro histórico:** este plano descreve a migração anterior para Django e suas regras de aprovação. A arquitetura vigente é Streamlit v2; consulte `AGENTS.md`, `README.md` e o início de `faltando.md` para a direção e a próxima etapa. As referências a Django, Railway e autorização entre etapas abaixo não substituem as instruções atuais.
+
 Este é o plano vigente para transformar o ContaView em uma ferramenta web confiável para o trabalho diário da contadora.
 
 O plano substitui a construção em largura dos módulos Reflex. A aplicação será reconstruída por fluxos verticais, sempre fechando um ciclo real antes de abrir o próximo.
